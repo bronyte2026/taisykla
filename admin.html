@@ -1,0 +1,383 @@
+<!-- =====================================================
+     MODAL
+===================================================== -->
+
+<div
+    class="modal"
+    id="projectModal"
+>
+
+    <div class="modal-box">
+
+        <!-- =========================================
+             HEADER
+        ========================================== -->
+
+        <div class="modal-header">
+
+            <div>
+
+                <div class="modal-kicker">
+                    PROJEKTŲ VALDYMAS
+                </div>
+
+                <h2 id="modalTitle">
+                    Naujas projektas
+                </h2>
+
+            </div>
+
+            <button
+                class="close-btn"
+                id="closeModal"
+                type="button"
+            >
+                ×
+            </button>
+
+        </div>
+
+        <!-- =========================================
+             FORM
+        ========================================== -->
+
+        <form
+            id="projectForm"
+            class="project-form"
+        >
+
+            <input
+                type="hidden"
+                id="editFolder"
+            />
+
+            <!-- =====================================
+                 BASIC INFO
+            ====================================== -->
+
+            <div class="form-card">
+
+                <div class="card-title">
+                    Projekto informacija
+                </div>
+
+                <!-- TITLE -->
+
+                <div class="form-group">
+
+                    <label>
+                        Projekto pavadinimas
+                    </label>
+
+                    <input
+                        type="text"
+                        id="title"
+                        placeholder="Pvz: Chesterfield sofa"
+                        required
+                    />
+
+                </div>
+
+                <!-- DESCRIPTION -->
+
+                <div class="form-group">
+
+                    <label>
+                        Aprašymas
+                    </label>
+
+                    <textarea
+                        id="description"
+                        rows="4"
+                        placeholder="Trumpas projekto aprašymas..."
+                    ></textarea>
+
+                </div>
+
+                <!-- CATEGORY -->
+
+                <div class="form-row">
+
+                    <div class="form-group">
+
+                        <label>
+                            Esama kategorija
+                        </label>
+
+                        <select id="category">
+                        </select>
+
+                    </div>
+
+                    <div class="form-group">
+
+                        <label>
+                            Nauja kategorija
+                        </label>
+
+                        <input
+                            type="text"
+                            id="newCategory"
+                            placeholder="Pvz: sofos"
+                        />
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 BEFORE
+            ====================================== -->
+
+            <div class="form-card">
+
+                <div class="upload-header">
+
+                    <div>
+
+                        <div class="upload-kicker">
+                            NUOTRAUKOS
+                        </div>
+
+                        <div class="upload-title">
+                            PRIEŠ
+                        </div>
+
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <label
+                            class="mini-upload-btn"
+                        >
+
+                            + Pridėti
+
+                            <input
+                                type="file"
+                                id="beforeImages"
+                                multiple
+                                accept="image/*"
+                                hidden
+                            />
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- DROPZONE -->
+
+                <div
+                    class="dropzone"
+                    id="beforeDropzone"
+                >
+
+                    <div class="dropzone-inner">
+
+                        <div class="dropzone-icon">
+                            ↑
+                        </div>
+
+                        <h3>
+                            Tempkite PRIEŠ nuotraukas
+                        </h3>
+
+                        <p>
+                            arba spauskite pasirinkti failus
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PREVIEW -->
+
+                <div
+                    class="image-manager"
+                    id="beforePreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 AFTER
+            ====================================== -->
+
+            <div class="form-card">
+
+                <div class="upload-header">
+
+                    <div>
+
+                        <div class="upload-kicker">
+                            NUOTRAUKOS
+                        </div>
+
+                        <div class="upload-title">
+                            PO
+                        </div>
+
+                    </div>
+
+                    <div class="upload-actions">
+
+                        <label
+                            class="mini-upload-btn"
+                        >
+
+                            + Pridėti
+
+                            <input
+                                type="file"
+                                id="afterImages"
+                                multiple
+                                accept="image/*"
+                                hidden
+                            />
+
+                        </label>
+
+                    </div>
+
+                </div>
+
+                <!-- DROPZONE -->
+
+                <div
+                    class="dropzone"
+                    id="afterDropzone"
+                >
+
+                    <div class="dropzone-inner">
+
+                        <div class="dropzone-icon">
+                            ↑
+                        </div>
+
+                        <h3>
+                            Tempkite PO nuotraukas
+                        </h3>
+
+                        <p>
+                            arba spauskite pasirinkti failus
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- PREVIEW -->
+
+                <div
+                    class="image-manager"
+                    id="afterPreview"
+                >
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 PROGRESS
+            ====================================== -->
+
+            <div
+                class="upload-progress"
+                id="uploadProgress"
+            >
+
+                <div class="progress-bar">
+
+                    <div
+                        class="progress-fill"
+                        id="progressFill"
+                    >
+                    </div>
+
+                </div>
+
+                <div
+                    class="progress-text"
+                    id="progressText"
+                >
+                    Įkeliama...
+                </div>
+
+            </div>
+
+            <!-- =====================================
+                 FOOTER
+            ====================================== -->
+
+            <div class="modal-footer">
+
+                <button
+                    type="button"
+                    class="delete-btn"
+                    id="deleteProjectBtn"
+                >
+                    Ištrinti projektą
+                </button>
+
+                <div class="footer-right">
+
+                    <button
+                        type="button"
+                        class="secondary-btn"
+                        id="closeModalFooter"
+                    >
+                        Atšaukti
+                    </button>
+
+                    <button
+                        type="submit"
+                        class="save-btn"
+                    >
+                        Išsaugoti projektą
+                    </button>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- =========================================
+     LIGHTBOX
+========================================= -->
+
+<div
+    class="lightbox"
+    id="lightbox"
+>
+
+    <button
+        class="lightbox-close"
+        id="closeLightbox"
+    >
+        ×
+    </button>
+
+    <img
+        id="lightboxImage"
+        src=""
+        alt=""
+    />
+
+</div>
+
+<!-- =========================================
+     SORTABLE
+========================================= -->
+
+<script src="js/vendor/Sortable.min.js"></script>
+
+<script src="js/admin.js"></script>

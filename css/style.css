@@ -1,0 +1,1095 @@
+# Webflow Studio Style Gallery UI – Full Responsive Redesign
+
+## PAGRINDINĖ IDĖJA
+
+Dabartinė problema nėra tik CSS.
+Problema yra pats layout modelis:
+
+* modal per didelis
+* compare view neturi prioriteto
+* toolbar užima per daug vietos
+* tabs neturi horizontal app logikos
+* 720p laptop tampa „suspaustas“
+
+Todėl pereinam prie:
+
+# WEBFLOW STUDIO / FIGMA STYLE ARCHITEKTŪROS
+
+Nauja struktūra:
+
+```html
+<div class="studio-app">
+
+  <aside class="studio-sidebar">
+    ...
+  </aside>
+
+  <main class="studio-main">
+
+    <header class="studio-topbar">
+      ...
+    </header>
+
+    <section class="studio-toolbar">
+      ...
+    </section>
+
+    <section class="studio-canvas">
+      ...
+    </section>
+
+  </main>
+
+</div>
+```
+
+---
+
+# KODĖL ŠITAS LAYOUT GERESNIS
+
+### SENAS MODELIS
+
+* viskas viename flow
+* modal valgo ekraną
+* toolbar stumdo content
+* compare vaizdai netelpa
+
+### WEBFLOW MODELIS
+
+* sidebar fiksuotas
+* topbar kompaktiškas
+* canvas gauna maksimum vietos
+* compare area tampa „workspace“
+* 720p laptop tampa NORMALUS
+
+---
+
+# FULL CSS – WEBFLOW STUDIO STYLE
+
+```css
+/* =====================================================
+   WEBFLOW STUDIO STYLE UI
+===================================================== */
+
+:root {
+
+    --bg: #f3f1ec;
+    --panel: #ffffff;
+    --panel-2: #f7f5f1;
+
+    --text: #171717;
+    --muted: rgba(23,23,23,0.58);
+
+    --line: rgba(0,0,0,0.08);
+
+    --primary: #171717;
+    --accent: #e6dccb;
+
+    --radius: 18px;
+    --radius-sm: 12px;
+    --pill: 999px;
+
+    --shadow-1: 0 4px 14px rgba(0,0,0,0.04);
+    --shadow-2: 0 12px 28px rgba(0,0,0,0.08);
+
+    --ease: cubic-bezier(.2,.8,.2,1);
+}
+
+/* =====================================================
+   RESET
+===================================================== */
+
+* {
+    box-sizing: border-box;
+}
+
+html,
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    font-family: Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* =====================================================
+   APP LAYOUT
+===================================================== */
+
+.studio-app {
+    display: grid;
+    grid-template-columns: 260px 1fr;
+    height: 100vh;
+}
+
+/* =====================================================
+   SIDEBAR
+===================================================== */
+
+.studio-sidebar {
+    background: rgba(255,255,255,0.72);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--line);
+
+    display: flex;
+    flex-direction: column;
+
+    padding: 20px;
+    gap: 24px;
+}
+
+.sidebar-logo {
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.sidebar-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.sidebar-label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--muted);
+    text-transform: uppercase;
+}
+
+.sidebar-item {
+    padding: 10px 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 160ms var(--ease);
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font-size: 14px;
+}
+
+.sidebar-item:hover {
+    background: rgba(0,0,0,0.04);
+}
+
+.sidebar-item.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* =====================================================
+   MAIN
+===================================================== */
+
+.studio-main {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+/* =====================================================
+   TOPBAR
+===================================================== */
+
+.studio-topbar {
+    height: 72px;
+    min-height: 72px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    padding: 0 24px;
+
+    border-bottom: 1px solid var(--line);
+
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(20px);
+}
+
+.topbar-title h1 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.topbar-title p {
+    margin: 2px 0 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =====================================================
+   BUTTONS
+===================================================== */
+
+.btn-row {
+    display: flex;
+    gap: 10px;
+}
+
+.btn {
+    border: none;
+    border-radius: var(--pill);
+    padding: 10px 14px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition: all 160ms var(--ease);
+}
+
+.btn-primary {
+    background: var(--primary);
+    color: white;
+}
+
+.btn-primary:hover {
+    transform: translateY(-1px);
+}
+
+.btn-secondary {
+    background: white;
+    border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+    background: var(--accent);
+}
+
+/* =====================================================
+   TOOLBAR
+===================================================== */
+
+.studio-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    padding: 14px 20px;
+
+    border-bottom: 1px solid var(--line);
+
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(20px);
+}
+
+/* =====================================================
+   FILTER PILLS
+===================================================== */
+
+.filter-row {
+    display: flex;
+    gap: 8px;
+
+    overflow-x: auto;
+    scrollbar-width: none;
+
+    min-width: 0;
+}
+
+.filter-row::-webkit-scrollbar {
+    display: none;
+}
+
+.filter-pill {
+    flex-shrink: 0;
+
+    padding: 8px 12px;
+    border-radius: 999px;
+
+    background: rgba(0,0,0,0.04);
+
+    font-size: 13px;
+
+    cursor: pointer;
+
+    transition: all 140ms var(--ease);
+}
+
+.filter-pill:hover {
+    background: var(--accent);
+}
+
+.filter-pill.active {
+    background: var(--primary);
+    color: white;
+}
+
+/* =====================================================
+   CANVAS
+===================================================== */
+
+.studio-canvas {
+    flex: 1;
+
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+
+    padding: 20px;
+
+    overflow: auto;
+}
+
+/* =====================================================
+   PANEL
+===================================================== */
+
+.canvas-panel {
+    background: var(--panel);
+    border-radius: var(--radius);
+    border: 1px solid var(--line);
+
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    min-height: 0;
+}
+
+.panel-header {
+    padding: 14px 16px;
+    border-bottom: 1px solid var(--line);
+
+    font-size: 12px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.panel-content {
+    flex: 1;
+
+    overflow: auto;
+
+    padding: 14px;
+}
+
+/* =====================================================
+   IMAGE GRID
+===================================================== */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 14px;
+}
+
+.image-card {
+    border-radius: 14px;
+    overflow: hidden;
+
+    background: var(--panel-2);
+
+    transition: all 180ms var(--ease);
+
+    cursor: pointer;
+}
+
+.image-card:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-2);
+}
+
+.image-card img {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+
+    display: block;
+}
+
+/* =====================================================
+   FULL PREVIEW
+===================================================== */
+
+.preview-stage {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    height: 100%;
+
+    background: #f7f5f1;
+}
+
+.preview-stage img {
+    max-width: 100%;
+    max-height: 100%;
+
+    object-fit: contain;
+
+    border-radius: 14px;
+}
+
+/* =====================================================
+   RESPONSIVE – 720p FIRST
+===================================================== */
+
+@media (max-width: 1366px) {
+
+    .studio-app {
+        grid-template-columns: 220px 1fr;
+    }
+
+    .studio-canvas {
+        gap: 14px;
+        padding: 14px;
+    }
+
+    .image-grid {
+        grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+    }
+}
+
+/* =====================================================
+   TABLET
+===================================================== */
+
+@media (max-width: 1024px) {
+
+    .studio-app {
+        grid-template-columns: 1fr;
+    }
+
+    .studio-sidebar {
+        display: none;
+    }
+
+    .studio-canvas {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   MOBILE
+===================================================== */
+
+@media (max-width: 768px) {
+
+    .studio-topbar {
+        padding: 0 14px;
+    }
+
+    .studio-toolbar {
+        padding: 10px 14px;
+    }
+
+    .btn-row {
+        overflow-x: auto;
+    }
+
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+}
+```
+
+---
+
+# REKOMENDUOJAMAS HTML
+
+```html
+<div class="studio-app">
+
+  <aside class="studio-sidebar">
+
+    <div class="sidebar-logo">
+      Studio
+    </div>
+
+    <div class="sidebar-group">
+      <div class="sidebar-label">Projektai</div>
+
+      <div class="sidebar-item active">
+        Sofa 1
+      </div>
+
+      <div class="sidebar-item">
+        Sofa 2
+      </div>
+
+      <div class="sidebar-item">
+        Virtuvė
+      </div>
+    </div>
+
+  </aside>
+
+  <main class="studio-main">
+
+    <header class="studio-topbar">
+
+      <div class="topbar-title">
+        <h1>Sofa 1</h1>
+        <p>Before / After Studio</p>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary">Naujas</button>
+        <button class="btn btn-secondary">Filtrai</button>
+        <button class="btn btn-secondary">Export</button>
+      </div>
+
+    </header>
+
+    <section class="studio-toolbar">
+
+      <div class="filter-row">
+        <div class="filter-pill active">Visi</div>
+        <div class="filter-pill">Sofa</div>
+        <div class="filter-pill">Interior</div>
+        <div class="filter-pill">Lighting</div>
+      </div>
+
+    </section>
+
+    <section class="studio-canvas">
+
+      <div class="canvas-panel">
+
+        <div class="panel-header">
+          PRIEŠ
+        </div>
+
+        <div class="panel-content">
+
+          <div class="image-grid">
+
+            <div class="image-card">
+              <img src="img.jpg">
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <div class="canvas-panel">
+
+        <div class="panel-header">
+          PO
+        </div>
+
+        <div class="panel-content">
+
+          <div class="preview-stage">
+            <img src="img.jpg">
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+</div>
+```
+
+---
+
+# KODĖL ŠITAS VARIANTAS GERIAUSIAS
+
+### WEBFLOW / FIGMA / FRAMER pattern:
+
+✔ sidebar navigation
+✔ compact topbar
+✔ horizontal filter pills
+✔ full canvas workspace
+✔ compare area gauna max vietos
+✔ jokių milžiniškų modalų
+✔ 720p laptop friendly
+✔ scalable kaip tikras produktas
+
+---
+
+# MODERN INTERACTION SYSTEM (LABAI SVARBU)
+
+Dabar reikia sutvarkyti UX logiką.
+
+Problema:
+
+* paspaudus kortelę niekas nevyksta
+* nėra active state
+* preview panel nesikeičia
+* nėra smooth navigation
+
+Todėl reikia:
+
+✔ active project system
+✔ live preview panel
+✔ keyboard navigation
+✔ smooth transitions
+✔ modern app interactions
+
+---
+
+# APP.JS (PILNAS MODERN INTERACTION)
+
+```javascript
+const projects = [
+  {
+    title: "Sofa restoracija",
+    category: "Sofa",
+    before: "images/before1.jpg",
+    after: "images/after1.jpg"
+  },
+  {
+    title: "Kėdės restauracija",
+    category: "Chair",
+    before: "images/before2.jpg",
+    after: "images/after2.jpg"
+  },
+  {
+    title: "Fotelio atnaujinimas",
+    category: "Armchair",
+    before: "images/before3.jpg",
+    after: "images/after3.jpg"
+  }
+];
+
+const container = document.getElementById("projects-container");
+const previewStage = document.getElementById("previewStage");
+
+let activeIndex = 0;
+
+/* =========================================
+   RENDER PROJECTS
+========================================= */
+
+function renderProjects() {
+
+  container.innerHTML = "";
+
+  projects.forEach((project, index) => {
+
+    const card = document.createElement("div");
+
+    card.className = "image-card";
+
+    card.innerHTML = `
+      <div class="project-thumb-wrap">
+
+        <img src="${project.after}" alt="${project.title}">
+
+        <div class="project-overlay">
+          <span>Atidaryti projektą</span>
+        </div>
+
+      </div>
+
+      <div class="project-meta">
+        <h3>${project.title}</h3>
+        <p>${project.category}</p>
+      </div>
+    `;
+
+    card.addEventListener("click", () => {
+      openProject(index);
+    });
+
+    container.appendChild(card);
+  });
+}
+
+/* =========================================
+   OPEN PROJECT
+========================================= */
+
+function openProject(index) {
+
+  activeIndex = index;
+
+  const project = projects[index];
+
+  previewStage.innerHTML = `
+
+    <div class="live-preview">
+
+      <div class="preview-top">
+
+        <div>
+          <div class="preview-kicker">PROJEKTAS</div>
+          <h2>${project.title}</h2>
+        </div>
+
+        <div class="preview-actions">
+          <button class="preview-btn" id="prevBtn">
+            ←
+          </button>
+
+          <button class="preview-btn" id="nextBtn">
+            →
+          </button>
+        </div>
+
+      </div>
+
+      <div class="compare-stage">
+
+        <div class="compare-block">
+          <div class="compare-label">PRIEŠ</div>
+          <img src="${project.before}">
+        </div>
+
+        <div class="compare-block">
+          <div class="compare-label">PO</div>
+          <img src="${project.after}">
+        </div>
+
+      </div>
+
+    </div>
+
+  `;
+
+  updateActiveCard();
+
+  attachPreviewEvents();
+}
+
+/* =========================================
+   ACTIVE CARD
+========================================= */
+
+function updateActiveCard() {
+
+  document
+    .querySelectorAll(".image-card")
+    .forEach((card, i) => {
+
+      card.classList.toggle(
+        "active",
+        i === activeIndex
+      );
+    });
+}
+
+/* =========================================
+   NAVIGATION
+========================================= */
+
+function attachPreviewEvents() {
+
+  const prevBtn = document.getElementById("prevBtn");
+  const nextBtn = document.getElementById("nextBtn");
+
+  prevBtn?.addEventListener("click", prevProject);
+  nextBtn?.addEventListener("click", nextProject);
+}
+
+function prevProject() {
+
+  activeIndex--;
+
+  if (activeIndex < 0) {
+    activeIndex = projects.length - 1;
+  }
+
+  openProject(activeIndex);
+}
+
+function nextProject() {
+
+  activeIndex++;
+
+  if (activeIndex >= projects.length) {
+    activeIndex = 0;
+  }
+
+  openProject(activeIndex);
+}
+
+/* =========================================
+   KEYBOARD NAVIGATION
+========================================= */
+
+document.addEventListener("keydown", (e) => {
+
+  if (e.key === "ArrowLeft") {
+    prevProject();
+  }
+
+  if (e.key === "ArrowRight") {
+    nextProject();
+  }
+});
+
+/* =========================================
+   INIT
+========================================= */
+
+renderProjects();
+openProject(0);
+```
+
+---
+
+# PAPILDOMAS CSS (PRIDĖK Į APAČIĄ)
+
+```css
+/* =========================================
+   PROJECT META
+========================================= */
+
+.project-meta {
+    padding: 14px;
+}
+
+.project-meta h3 {
+    margin: 0 0 4px;
+    font-size: 15px;
+}
+
+.project-meta p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.project-thumb-wrap {
+    position: relative;
+}
+
+.project-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0,0,0,0.32);
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    color: white;
+
+    opacity: 0;
+
+    transition: all 180ms var(--ease);
+}
+
+.image-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* =========================================
+   ACTIVE CARD
+========================================= */
+
+.image-card.active {
+    outline: 2px solid #171717;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   LIVE PREVIEW
+========================================= */
+
+.live-preview {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    height: 100%;
+}
+
+.preview-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    gap: 14px;
+}
+
+.preview-kicker {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.preview-top h2 {
+    margin: 4px 0 0;
+    font-size: 22px;
+}
+
+.preview-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.preview-btn {
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--line);
+    border-radius: 999px;
+
+    background: white;
+
+    cursor: pointer;
+
+    transition: all 140ms var(--ease);
+}
+
+.preview-btn:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+}
+
+/* =========================================
+   COMPARE STAGE
+========================================= */
+
+.compare-stage {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+
+    flex: 1;
+
+    min-height: 0;
+}
+
+.compare-block {
+    background: #f8f6f2;
+
+    border-radius: 16px;
+
+    padding: 14px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    min-height: 0;
+}
+
+.compare-label {
+    font-size: 11px;
+    letter-spacing: 1.4px;
+    color: var(--muted);
+}
+
+.compare-block img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+
+    border-radius: 12px;
+
+    min-height: 0;
+}
+
+/* =========================================
+   720p OPTIMIZATION
+========================================= */
+
+@media (max-width: 1366px) {
+
+    .compare-stage {
+        gap: 12px;
+    }
+
+    .compare-block {
+        padding: 10px;
+    }
+
+    .preview-top h2 {
+        font-size: 18px;
+    }
+}
+
+/* =========================================
+   MOBILE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .compare-stage {
+        grid-template-columns: 1fr;
+    }
+}
+```
+
+---
+
+# KĄ ŠITAS DUODA
+
+Dabar UI turės:
+
+✔ click-to-open preview
+✔ active project state
+✔ live workspace preview
+✔ modern navigation arrows
+✔ keyboard support
+✔ Webflow/Figma style interaction
+✔ smooth preview switching
+✔ daug geresnį UX
+
+---
+
+# UX FLOW DABAR
+
+1. User spaudžia projektą
+2. Kortelė tampa active
+3. Dešinėje atsidaro live compare
+4. ← → naviguoja projektus
+5. Arrow keys veikia
+6. Workspace jaučiasi kaip tikras produktas
+
+---
+
+# KITAS LEVELIS
+
+Toliau galima padaryti:
+
+🔥 draggable compare slider
+🔥 image zoom
+🔥 smooth animated transitions
+🔥 masonry layout
+🔥 fullscreen preview
+🔥 command palette
+🔥 dark mode
+
+# KITAS ŽINGSNIS (labai rekomenduoju)
+
+Toliau galima padaryti:
+
+## 🔥 REAL PRODUCT FEATURES
+
+### 1. Split compare slider
+
+* draggable before/after handle
+* kaip professional editor
+
+### 2. Masonry gallery
+
+* Pinterest/Webflow style
+
+### 3. Command palette
+
+* ⌘K search
+
+### 4. Full dark mode
+
+### 5. React/Tailwind architecture
+
+### 6. Framer Motion animations
+
+### 7. Infinite canvas mode
+
+* kaip Figma/Webflow editor

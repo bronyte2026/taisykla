@@ -1,0 +1,918 @@
+# admin.html
+
+```html
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8" />
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    />
+
+    <title>Admin Panel | Taisykla Kaunas</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+        rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="css/admin.css" />
+</head>
+<body>
+
+<div class="admin-app">
+
+    <aside class="admin-sidebar">
+
+        <div class="sidebar-logo">
+            Taisykla Kaunas
+        </div>
+
+        <div class="sidebar-group">
+
+            <div class="sidebar-label">
+                Navigacija
+            </div>
+
+            <a href="galerija.html" class="sidebar-item">
+                ← Grįžti į galeriją
+            </a>
+
+        </div>
+
+        <div class="sidebar-group">
+
+            <div class="sidebar-label">
+                Projektai
+            </div>
+
+            <div id="projectList">
+                Kraunama...
+            </div>
+
+        </div>
+
+    </aside>
+
+    <main class="admin-main">
+
+        <header class="admin-topbar">
+
+            <div>
+                <h1>Projektų valdymas</h1>
+                <p>
+                    Įkelkite projektus tiesiai į galeriją.
+                </p>
+            </div>
+
+        </header>
+
+        <section class="admin-layout">
+
+            <div class="admin-card">
+
+                <div class="card-header">
+                    Naujas projektas
+                </div>
+
+                <form id="uploadForm">
+
+                    <div class="form-grid">
+
+                        <div class="field">
+                            <label>
+                                Projekto pavadinimas
+                            </label>
+
+                            <input
+                                type="text"
+                                id="title"
+                                required
+                                placeholder="Pvz: Chesterfield sofa"
+                            />
+                        </div>
+
+                        <div class="field">
+                            <label>
+                                Kategorija
+                            </label>
+
+                            <select id="categorySelect">
+                            </select>
+                        </div>
+
+                        <div class="field full">
+                            <label>
+                                Arba nauja kategorija
+                            </label>
+
+                            <input
+                                type="text"
+                                id="newCategory"
+                                placeholder="Pvz: Premium"
+                            />
+                        </div>
+
+                        <div class="field full">
+                            <label>
+                                Aprašymas
+                            </label>
+
+                            <textarea
+                                id="description"
+                                rows="4"
+                                placeholder="Trumpas projekto aprašymas"
+                            ></textarea>
+                        </div>
+
+                        <div class="field full">
+                            <label>
+                                PRIEŠ nuotraukos
+                            </label>
+
+                            <input
+                                type="file"
+                                id="beforeImages"
+                                multiple
+                                accept="image/*"
+                                required
+                            />
+                        </div>
+
+                        <div class="field full">
+                            <label>
+                                PO nuotraukos
+                            </label>
+
+                            <input
+                                type="file"
+                                id="afterImages"
+                                multiple
+                                accept="image/*"
+                                required
+                            />
+                        </div>
+
+                    </div>
+
+                    <button
+                        type="submit"
+                        class="btn btn-primary"
+                    >
+                        Įkelti projektą
+                    </button>
+
+                </form>
+
+            </div>
+
+            <div class="admin-card">
+
+                <div class="card-header">
+                    Esami projektai
+                </div>
+
+                <div id="projectsTable">
+                    Kraunama...
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+<script src="js/admin.js"></script>
+</body>
+</html>
+```
+
+---
+
+# css/admin.css
+
+```css
+:root {
+    --bg: #f3f0ea;
+    --panel: rgba(255,255,255,0.72);
+    --line: rgba(0,0,0,0.06);
+    --text: #141414;
+    --muted: #777;
+    --accent: #111;
+    --radius: 24px;
+    --shadow: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    font-family: Inter, sans-serif;
+    color: var(--text);
+}
+
+.admin-app {
+    display: grid;
+    grid-template-columns: 280px 1fr;
+    min-height: 100vh;
+}
+
+.admin-sidebar {
+    background: rgba(255,255,255,0.55);
+    backdrop-filter: blur(20px);
+    border-right: 1px solid var(--line);
+    padding: 28px;
+    overflow-y: auto;
+}
+
+.sidebar-logo {
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 40px;
+}
+
+.sidebar-group {
+    margin-bottom: 36px;
+}
+
+.sidebar-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    color: var(--muted);
+    margin-bottom: 14px;
+}
+
+.sidebar-item,
+.project-item {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    text-decoration: none;
+    color: var(--text);
+    background: rgba(255,255,255,0.75);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 14px 16px;
+    margin-bottom: 10px;
+}
+
+.admin-main {
+    padding: 40px;
+}
+
+.admin-topbar h1 {
+    margin: 0;
+    font-size: clamp(30px, 4vw, 48px);
+}
+
+.admin-topbar p {
+    color: var(--muted);
+    margin-top: 10px;
+}
+
+.admin-layout {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    gap: 28px;
+    margin-top: 30px;
+}
+
+.admin-card {
+    background: var(--panel);
+    backdrop-filter: blur(18px);
+    border-radius: var(--radius);
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 28px;
+    box-shadow: var(--shadow);
+}
+
+.card-header {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 24px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+
+.field {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.field.full {
+    grid-column: 1 / -1;
+}
+
+label {
+    font-size: 14px;
+    font-weight: 600;
+}
+
+input,
+textarea,
+select {
+    width: 100%;
+    border: 1px solid rgba(0,0,0,0.08);
+    background: rgba(255,255,255,0.85);
+    border-radius: 16px;
+    padding: 16px;
+    font-size: 15px;
+    font-family: inherit;
+}
+
+textarea {
+    resize: vertical;
+}
+
+.btn {
+    margin-top: 24px;
+    border: none;
+    border-radius: 16px;
+    padding: 16px 22px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.btn-primary {
+    background: #111;
+    color: white;
+}
+
+.btn-delete {
+    background: #f1e5e5;
+    color: #9b3030;
+    border: none;
+    border-radius: 12px;
+    padding: 10px 14px;
+    cursor: pointer;
+}
+
+.project-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-radius: 18px;
+    background: rgba(255,255,255,0.7);
+    border: 1px solid var(--line);
+    margin-bottom: 12px;
+}
+
+.project-meta h4 {
+    margin: 0 0 6px;
+}
+
+.project-meta p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 14px;
+}
+
+@media (max-width: 1100px) {
+
+    .admin-layout {
+        grid-template-columns: 1fr;
+    }
+
+}
+
+@media (max-width: 900px) {
+
+    .admin-app {
+        grid-template-columns: 1fr;
+    }
+
+    .admin-sidebar {
+        display: none;
+    }
+
+    .admin-main {
+        padding: 20px;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+}
+```
+
+---
+
+# js/admin.js
+
+```javascript
+const categorySelect =
+    document.getElementById("categorySelect");
+
+const uploadForm =
+    document.getElementById("uploadForm");
+
+const projectsTable =
+    document.getElementById("projectsTable");
+
+const projectList =
+    document.getElementById("projectList");
+
+let projects = [];
+
+/* ============================= */
+
+init();
+
+async function init() {
+
+    await loadCategories();
+
+    await loadProjects();
+
+}
+
+/* ============================= */
+
+async function loadCategories() {
+
+    const response =
+        await fetch("get-categories.php");
+
+    const categories =
+        await response.json();
+
+    categorySelect.innerHTML = "";
+
+    categories.forEach(category => {
+
+        const option =
+            document.createElement("option");
+
+        option.value = category;
+
+        option.textContent = category;
+
+        categorySelect.appendChild(option);
+
+    });
+
+}
+
+/* ============================= */
+
+async function loadProjects() {
+
+    const response =
+        await fetch("get-projects.php");
+
+    projects =
+        await response.json();
+
+    renderProjects();
+
+}
+
+/* ============================= */
+
+function renderProjects() {
+
+    projectsTable.innerHTML = "";
+
+    projectList.innerHTML = "";
+
+    projects.forEach(project => {
+
+        const row =
+            document.createElement("div");
+
+        row.className =
+            "project-row";
+
+        row.innerHTML = `
+
+            <div class="project-meta">
+
+                <h4>
+                    ${project.title}
+                </h4>
+
+                <p>
+                    ${project.category}
+                </p>
+
+            </div>
+
+            <button
+                class="btn-delete"
+                data-category="${project.category}"
+                data-folder="${project.folder}"
+            >
+                Ištrinti
+            </button>
+
+        `;
+
+        projectsTable.appendChild(row);
+
+        const item =
+            document.createElement("div");
+
+        item.className =
+            "project-item";
+
+        item.textContent =
+            project.title;
+
+        projectList.appendChild(item);
+
+    });
+
+    bindDeleteButtons();
+
+}
+
+/* ============================= */
+
+uploadForm.addEventListener(
+    "submit",
+    async (e) => {
+
+        e.preventDefault();
+
+        const formData =
+            new FormData();
+
+        formData.append(
+            "title",
+            document.getElementById("title").value
+        );
+
+        formData.append(
+            "description",
+            document.getElementById("description").value
+        );
+
+        formData.append(
+            "category",
+            categorySelect.value
+        );
+
+        formData.append(
+            "newCategory",
+            document.getElementById("newCategory").value
+        );
+
+        const beforeFiles =
+            document.getElementById("beforeImages").files;
+
+        const afterFiles =
+            document.getElementById("afterImages").files;
+
+        for (let file of beforeFiles) {
+
+            formData.append(
+                "before[]",
+                file
+            );
+
+        }
+
+        for (let file of afterFiles) {
+
+            formData.append(
+                "after[]",
+                file
+            );
+
+        }
+
+        const response =
+            await fetch(
+                "upload-project.php",
+                {
+                    method: "POST",
+                    body: formData
+                }
+            );
+
+        const result =
+            await response.json();
+
+        alert(result.message);
+
+        uploadForm.reset();
+
+        await loadCategories();
+
+        await loadProjects();
+
+    }
+);
+
+/* ============================= */
+
+function bindDeleteButtons() {
+
+    document
+        .querySelectorAll(".btn-delete")
+        .forEach(button => {
+
+            button.addEventListener(
+                "click",
+                async () => {
+
+                    const confirmed =
+                        confirm(
+                            "Ar tikrai ištrinti projektą?"
+                        );
+
+                    if (!confirmed) return;
+
+                    const formData =
+                        new FormData();
+
+                    formData.append(
+                        "category",
+                        button.dataset.category
+                    );
+
+                    formData.append(
+                        "folder",
+                        button.dataset.folder
+                    );
+
+                    const response =
+                        await fetch(
+                            "delete-project.php",
+                            {
+                                method: "POST",
+                                body: formData
+                            }
+                        );
+
+                    const result =
+                        await response.json();
+
+                    alert(result.message);
+
+                    await loadProjects();
+
+                }
+            );
+
+        });
+
+}
+```
+
+---
+
+# get-categories.php
+
+```php
+<?php
+
+header('Content-Type: application/json');
+
+$base = __DIR__ . '/images/works';
+
+$categories = [];
+
+if (is_dir($base)) {
+
+    foreach (scandir($base) as $folder) {
+
+        if (
+            $folder === '.' ||
+            $folder === '..'
+        ) {
+            continue;
+        }
+
+        if (is_dir($base . '/' . $folder)) {
+
+            $categories[] = $folder;
+
+        }
+
+    }
+
+}
+
+sort($categories);
+
+echo json_encode($categories);
+```
+
+---
+
+# upload-project.php
+
+```php
+<?php
+
+header('Content-Type: application/json');
+
+$base = __DIR__ . '/images/works';
+
+$title = trim($_POST['title'] ?? '');
+$description = trim($_POST['description'] ?? '');
+$category = trim($_POST['category'] ?? '');
+$newCategory = trim($_POST['newCategory'] ?? '');
+
+if ($newCategory !== '') {
+    $category = $newCategory;
+}
+
+if ($title === '' || $category === '') {
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Trūksta duomenų'
+    ]);
+
+    exit;
+}
+
+$categorySlug =
+    preg_replace('/[^a-zA-Z0-9-]/', '-', $category);
+
+$projectSlug =
+    preg_replace('/[^a-zA-Z0-9-]/', '-', $title);
+
+$projectPath =
+    $base . '/' . $categorySlug . '/' . $projectSlug;
+
+$beforePath =
+    $projectPath . '/before';
+
+$afterPath =
+    $projectPath . '/after';
+
+@mkdir($beforePath, 0777, true);
+@mkdir($afterPath, 0777, true);
+
+$info = [
+    'title' => $title,
+    'description' => $description
+];
+
+file_put_contents(
+    $projectPath . '/info.json',
+    json_encode(
+        $info,
+        JSON_PRETTY_PRINT |
+        JSON_UNESCAPED_UNICODE
+    )
+);
+
+/* BEFORE */
+
+if (!empty($_FILES['before']['name'])) {
+
+    foreach ($_FILES['before']['tmp_name'] as $index => $tmp) {
+
+        $ext = pathinfo(
+            $_FILES['before']['name'][$index],
+            PATHINFO_EXTENSION
+        );
+
+        move_uploaded_file(
+            $tmp,
+            $beforePath . '/' . ($index + 1) . '.' . $ext
+        );
+
+    }
+
+}
+
+/* AFTER */
+
+if (!empty($_FILES['after']['name'])) {
+
+    foreach ($_FILES['after']['tmp_name'] as $index => $tmp) {
+
+        $ext = pathinfo(
+            $_FILES['after']['name'][$index],
+            PATHINFO_EXTENSION
+        );
+
+        $target =
+            $afterPath . '/' . ($index + 1) . '.' . $ext;
+
+        move_uploaded_file(
+            $tmp,
+            $target
+        );
+
+        if ($index === 0) {
+
+            copy(
+                $target,
+                $projectPath . '/cover.' . $ext
+            );
+
+        }
+
+    }
+
+}
+
+
+echo json_encode([
+    'success' => true,
+    'message' => 'Projektas įkeltas sėkmingai'
+]);
+```
+
+---
+
+# delete-project.php
+
+```php
+<?php
+
+header('Content-Type: application/json');
+
+$category = $_POST['category'] ?? '';
+$folder = $_POST['folder'] ?? '';
+
+$path =
+    __DIR__ . '/images/works/' .
+    $category . '/' .
+    $folder;
+
+function deleteFolder($folder)
+{
+    if (!is_dir($folder)) {
+        return;
+    }
+
+    foreach (scandir($folder) as $item) {
+
+        if ($item === '.' || $item === '..') {
+            continue;
+        }
+
+        $full = $folder . '/' . $item;
+
+        if (is_dir($full)) {
+            deleteFolder($full);
+        } else {
+            unlink($full);
+        }
+    }
+
+    rmdir($folder);
+}
+
+if (is_dir($path)) {
+
+    deleteFolder($path);
+
+    echo json_encode([
+        'success' => true,
+        'message' => 'Projektas ištrintas'
+    ]);
+
+} else {
+
+    echo json_encode([
+        'success' => false,
+        'message' => 'Projektas nerastas'
+    ]);
+
+}
+```
+
+---
+
+# SVARBU — papildymas get-projects.php
+
+Į projektų masyvą pridėk:
+
+```php
+'folder' => $projectFolder,
+```
+
+ir:
+
+```php
+'category' => $category,
+```
+
+kad admin panelė galėtų trinti projektus.
